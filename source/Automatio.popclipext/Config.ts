@@ -4,7 +4,7 @@
 // icon: icon.svg
 // description: Ask an Automatio AI agent about the selected text. It searches the web and answers with sources.
 // app: { name: Automatio, link: 'https://automatio.ai' }
-// popclipVersion: 6221
+// popclipVersion: 6285
 // keywords: ai agent research explain look up fact check summarize translate
 // entitlements: [network]
 
