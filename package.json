@@ -1,0 +1,14 @@
+{
+  "name": "automatio-popclip",
+  "private": true,
+  "description": "Automatio extension for PopClip",
+  "license": "MIT",
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@popclip/types": "*",
+    "axios": "^1.23.0",
+    "typescript": "^5.9.0"
+  }
+}

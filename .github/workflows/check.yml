@@ -1,0 +1,27 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run check
+      - name: PopClip 2026.11
+        run: |
+          curl -fsSL -o popclip.zip https://pilotmoon.com/downloads/PopClip-2026.11.zip
+          ditto -xk popclip.zip /Applications
+          spctl --assess --type execute -v /Applications/PopClip.app
+          defaults read /Applications/PopClip.app/Contents/Info.plist CFBundleVersion
+      - name: The extension in PopClip's own test harness
+        working-directory: source/Automatio.popclipext
+        run: /Applications/PopClip.app/Contents/MacOS/PopClip run _test.ts test
