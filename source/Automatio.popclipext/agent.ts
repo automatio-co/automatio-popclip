@@ -19,8 +19,16 @@ export function client(apiKey: string): Http {
   });
 }
 
+/** An agent can begin with a remark about its work. The line separates that from the text. */
+const LINE = /^[ \t*`]*={3,}[ \t]*TEXT[ \t]*={3,}[ \t*`]*$/im;
+function textOnly(answer: string): string {
+  const line = LINE.exec(answer);
+  if (!line) return answer.trim();
+  return answer.slice(line.index + line[0].length).trim() || answer.slice(0, line.index).trim();
+}
+
 export function buildGoal(instruction: string, text: string): string {
-  const head = `${instruction.trim() || "Explain this text."}\n\nAnswer in plain text without Markdown. The text:\n`;
+  const head = `${instruction.trim() || "Explain this text."}\n\nAnswer in plain text without Markdown. Write a line that holds only === TEXT === directly before the answer: what stands above it is not used. The text to work on:\n`;
   return head + text.trim().slice(0, MAX_GOAL - head.length);
 }
 
@@ -45,7 +53,7 @@ export function answerOf(task: Task): string {
   if (task.status === "awaiting_input") {
     throw new Error("The agent asks a question or needs an approval. Open the task on automatio.ai to answer it.");
   }
-  const answer = (task.result || "").trim();
+  const answer = textOnly(task.result || "");
   const early = task.stoppedEarly ? EARLY[task.stoppedEarly] || "the task ended early" : "";
   if (!answer) {
     if (early) throw new Error(`There is no answer: ${early}.`);

@@ -40,6 +40,7 @@ export async function test() {
   same(buildGoal(" ", "a").startsWith("Explain this text."), true, "an empty instruction has a default");
 
   same(answerOf({ status: "completed", result: " yes " }), "yes", "a finished task");
+  same(answerOf({ status: "completed", result: "I have the facts. Here is the text:\n\n=== TEXT ===\n\nyes\n" }), "yes", "a remark before the answer is left out");
   same(answerOf({ status: "completed", result: "yes", stoppedEarly: "credit_limit" }), "yes\n\n(This may be incomplete: the task reached its credit limit.)", "a task that stopped early");
   same((await fails(() => answerOf({ status: "failed" }))).message, "The task failed.", "a failed task");
   same((await fails(() => answerOf({ status: "awaiting_input", result: "?" }))).message.includes("Open the task"), true, "a task that asks back");
